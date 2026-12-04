@@ -133,6 +133,12 @@
       "opencode": "adapted"
     },
     {
+      "source": "skills/no-prose/SKILL.md",
+      "codex": "review-required",
+      "pi": "review-required",
+      "opencode": "review-required"
+    },
+    {
       "source": "skills/poteto-help/SKILL.md",
       "codex": "review-required",
       "pi": "review-required",
