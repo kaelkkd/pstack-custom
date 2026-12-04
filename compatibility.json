@@ -133,10 +133,16 @@
       "opencode": "adapted"
     },
     {
+      "source": "skills/no-prose/SKILL.md",
+      "codex": "review-required",
+      "pi": "review-required",
+      "opencode": "review-required"
+    },
+    {
       "source": "skills/poteto-help/SKILL.md",
-      "codex": "adapted",
-      "pi": "adapted",
-      "opencode": "adapted"
+      "codex": "review-required",
+      "pi": "review-required",
+      "opencode": "review-required"
     },
     {
       "source": "skills/poteto-mode/SKILL.md",
@@ -326,9 +332,9 @@
     },
     {
       "source": "skills/statechart/SKILL.md",
-      "codex": "adapted",
-      "pi": "adapted",
-      "opencode": "adapted"
+      "codex": "review-required",
+      "pi": "review-required",
+      "opencode": "review-required"
     },
     {
       "source": "skills/swarm/SKILL.md",
