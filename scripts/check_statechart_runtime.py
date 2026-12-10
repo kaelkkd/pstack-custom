@@ -27,7 +27,7 @@ def main():
         raise SystemExit(f"TLA2TOOLS file is missing: {os.environ['TLA2TOOLS']}")
     with tempfile.TemporaryDirectory(prefix="pstack statechart ") as folder:
         scratch = Path(folder)
-        for platform in ("codex", "pi"):
+        for platform in ("codex", "pi", "opencode"):
             cli = ROOT / platform / "skills/statechart/scripts/statechart.ts"
             for name, limit, expected in (("valid", 2, 0), ("bug", 1, 1)):
                 case = scratch / platform / name

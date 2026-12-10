@@ -208,10 +208,19 @@ try {
       exitCode = 2;
     } else if ((verdict === 0 || verdict === 1) && fs.existsSync(done)) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
+      if (fs.existsSync(dest)) {
+        const entries = fs.readdirSync(dest).sort();
+        if (entries.length > 0) {
+          throw new Error(
+            `${path.join(out, entries[0])} appeared while the check ran, so the command wrote nothing. Pass --out with a new folder.`,
+          );
+        }
+        fs.rmdirSync(dest);
+      }
       try {
         fs.renameSync(done, dest);
       } catch (error) {
-        if (codeOf(error) !== "ENOTEMPTY" && codeOf(error) !== "EEXIST") throw error;
+        if (codeOf(error) !== "ENOTEMPTY" && codeOf(error) !== "EEXIST" && codeOf(error) !== "EPERM") throw error;
         throw new Error(
           `${path.join(out, fs.readdirSync(dest).sort()[0])} appeared while the check ran, so the command wrote nothing. Pass --out with a new folder.`,
           { cause: error },
